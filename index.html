@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light dark">
 <title>Junion Sun — Independent developer and founder</title>
 <meta name="description" content="Notes and small experiments by Junion Sun on building local-first software and checking the work of AI agents.">
-<link rel="icon" href="assets/sun.svg">
+<link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img src="assets/sun.svg" width="30" height="30" alt=""> Junion Sun</a>
+  <a class="brand" href="./"><img src="assets/mark.svg" width="28" height="28" alt="Junion Sun home"></a>
   <nav aria-label="Main">
     <a href="#note">Notes</a>
     <a href="https://github.com/junionsun">GitHub <span aria-hidden="true">↗</span></a>
@@ -20,26 +20,34 @@
   </nav>
 </header>
 <main>
-  <div class="hero">
-    <img class="day" src="assets/day.svg" alt="" width="1200" height="340">
-    <img class="night" src="assets/night.svg" alt="" width="1200" height="340">
-    <div><h1>Junion Sun</h1><p>Independent developer &amp; founder</p></div>
-  </div>
-  <div class="intro">
-    <p>I build tools for people who work solo. I’m interested in local-first software and how to check the work we hand off to AI agents.</p>
-  </div>
-  <article id="note">
-    <div>
-      <div class="eyebrow"><span></span> Design note &nbsp; / &nbsp; 01</div>
-      <h2>What should an agent show when it says “done”?</h2>
+  <section class="hero" aria-label="About me">
+    <div class="copy">
+      <p class="eyebrow"><i aria-hidden="true"></i> Independent developer &amp; founder</p>
+      <h1>Junion Sun<span>.</span></h1>
+      <p class="lead">I build local-first tools for solo developers. I’m exploring how to check an AI agent’s work without reading every message.</p>
+      <div class="links"><a class="primary" href="#example">Try the demo <span aria-hidden="true">↗</span></a><a href="#note">Read the note <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <img class="day" src="assets/loop-day.svg" alt="" width="510" height="432">
+      <img class="night" src="assets/loop-night.svg" alt="" width="510" height="432">
+    </div>
+  </section>
+  <details id="note">
+    <summary>
+      <span class="eyebrow">Design note &nbsp; 01</span>
+      <span class="title">What should an agent show when it says “done”?</span>
+      <span class="more" aria-hidden="true"></span>
+    </summary>
+    <article>
+    <div class="prose">
       <p>Imagine asking an agent to fix a broken export button. The tests pass. But when you open the file, does it contain exactly the rows you selected?</p>
       <p>For a change like this, I’d ask for <strong>one example I can inspect</strong>, the steps to reproduce it, and a short account of what went unchecked.</p>
       <p>Try selecting two rows in the example. Open the CSV and compare the IDs. Then try an empty selection. Should the button still work?</p>
       <p class="limit">This checks a small export. Large files, slow connections and spreadsheet compatibility still need separate tests.</p>
     </div>
-    <section class="example" id="example" hidden aria-labelledby="example-title">
+    <section class="example" id="example" tabindex="-1" hidden aria-labelledby="example-title">
       <div class="eyebrow"><span></span> Interactive example</div>
-      <h3 id="example-title">Export selected rows</h3>
+      <h2 id="example-title">Export selected rows</h2>
       <fieldset>
         <legend class="sr">Choose sample records</legend>
         <label><input type="checkbox" checked value="101" data-name="Cedar"><span>101</span> Cedar</label>
@@ -52,7 +60,8 @@
     </section>
     <noscript>Enable JavaScript to try the local CSV example.</noscript>
   </article>
+  </details>
 </main>
-<footer><span>© Junion Sun</span><a href="https://github.com/junionsun/junionsun.github.io">View source ↗</a></footer>
+<footer><span>© Junion Sun</span><a href="https://github.com/junionsun/junionsun.github.io">Source ↗</a></footer>
 </body>
 </html>

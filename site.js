@@ -46,3 +46,24 @@ download.addEventListener('click', () => {
 })
 update()
 example.hidden = false
+
+const note = document.querySelector('#note')
+function reveal(hash) {
+  if (!['#note', '#example'].includes(hash)) return
+  note.open = true
+  requestAnimationFrame(() => {
+    const target = document.querySelector(hash)
+    target.scrollIntoView({block:'start'})
+    if (hash === '#example') target.focus({preventScroll:true})
+  })
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => reveal(link.hash))
+})
+window.addEventListener('hashchange', () => reveal(location.hash))
+note.addEventListener('toggle', () => {
+  if (!note.open && ['#note', '#example'].includes(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search)
+  }
+})
+reveal(location.hash)
